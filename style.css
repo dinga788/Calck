@@ -1,0 +1,300 @@
+@font-face {
+    font-family: 'Calculator';
+    src: url('/fonts/Calculator.woff2') format('woff2'),
+         url('/fonts/Calculator.woff') format('woff'),
+         url('/fonts/Calculator.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root{
+    --buttonAndBackgroundColor: #F7B538;
+    --shadeColor: #780116;
+    --calckColor: #D8572A;
+    --shadowColor: #5a000f;
+}
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: var(--buttonAndBackgroundColor);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.calck{
+    width: min(700px, 90vw, 90vh * 0.82);
+    height: min(850px, 90vh, 90vw * 1.21);
+    background-color: var(--calckColor);
+    border-radius: 36px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    box-shadow:
+        12px 12px 0px var(--shadeColor),
+        0px 0px 0px 4px var(--shadeColor);
+}
+
+.buttonAndResult {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    gap: 30px;
+}
+
+.result{
+    width: min(552px, 90%);
+    height: min(126px, 15vh);
+    border-radius: 20px;
+    background-color: var(--buttonAndBackgroundColor);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 20px;
+    font-size: clamp(2rem, 5vw, 4rem);
+    overflow: hidden;
+    font-family: 'Calculator', 'Courier New', monospace;
+    max-width: 552px;
+    box-sizing: border-box;
+}
+
+.buttonCalck{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(12px, 2vw, 24px);
+    width: min(552px, 90%);
+}
+
+.buttonCalck > div {
+    font-family: 'Calculator', 'Courier New', monospace;
+    aspect-ratio: 1/1;
+    background-color: var(--buttonAndBackgroundColor);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s ease;
+    box-shadow: 
+        4px 4px 0px var(--shadowColor),
+        inset 0px 0px 0px 2px var(--shadeColor);
+    transition: all 0.1s ease;
+}
+
+.buttonCalck > div:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 
+        2px 2px 0px var(--shadowColor),
+        inset 0px 0px 0px 2px var(--shadeColor);
+}
+
+.buttonCalck > div:active {
+    transform: translate(4px, 4px);
+    box-shadow: 
+        0px 0px 0px var(--shadowColor),
+        inset 0px 0px 0px 2px var(--shadeColor);
+}
+
+.rovno {
+    background-color: var(--shadeColor) !important;
+    color: white !important;
+    box-shadow: 
+        4px 4px 0px var(--shadowColor),
+        inset 0px 0px 0px 2px var(--shadeColor);
+}
+
+.rovno:hover {
+    box-shadow: 
+        2px 2px 0px var(--shadowColor),
+        inset 0px 0px 0px 2px var(--shadeColor);
+}
+
+.rovno:active {
+    box-shadow: 
+        0px 0px 0px var(--shadowColor),
+        inset 0px 0px 0px 2px var(--shadeColor);
+}
+
+@media (max-width: 768px) {
+    .calck {
+        width: 95vw;
+        height: auto;
+        min-height: 80vh;
+        border-radius: 24px;
+    }
+    
+    .buttonAndResult {
+        gap: 20px;
+        padding: 15px 0;
+    }
+    
+    .result {
+        height: 100px;
+        border-radius: 15px;
+    }
+    
+    .buttonCalck {
+        gap: 15px;
+    }
+    
+    .buttonCalck > div {
+        border-radius: 15px;
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .calck {
+        width: 100%;
+        min-height: 70vh;
+        border-radius: 20px;
+        padding: 15px;
+    }
+    
+    .buttonAndResult {
+        gap: 15px;
+    }
+    
+    .result {
+        height: 80px;
+        border-radius: 12px;
+        font-size: 1.8rem;
+    }
+    
+    .buttonCalck {
+        gap: 10px;
+    }
+    
+    .buttonCalck > div {
+        border-radius: 12px;
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-height: 700px) and (orientation: landscape) {
+    .calck {
+        height: auto;
+        min-height: auto;
+        max-height: 90vh;
+    }
+    
+    .buttonAndResult {
+        gap: 20px;
+    }
+    
+    .result {
+        height: 70px;
+    }
+    
+    .buttonCalck {
+        gap: 10px;
+    }
+    
+    .buttonCalck > div {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 320px) {
+    .buttonCalck > div {
+        font-size: 1.2rem;
+    }
+    
+    .result {
+        font-size: 1.5rem;
+    }
+}
+
+.clear {
+    background-color: var(--shadeColor) !important;
+    color: white;
+    grid-column: span 4;
+    aspect-ratio: 4/1 !important;
+}
+
+.buttonCalck > div:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.buttonCalck > div:active {
+    transform: scale(0.95) translateY(0);
+}
+
+.result {
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 20px;
+    transition: font-size 0.2s ease;
+}
+
+@media (max-width: 600px) {
+    .result {
+        width: 90%;
+        max-width: 90%;
+        font-size: 70px;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .calck {
+        box-shadow: 
+            8px 8px 0px var(--shadowColor),
+            0px 0px 0px 3px var(--shadeColor);
+    }
+    
+    .result {
+        box-shadow: 
+            4px 4px 0px var(--shadowColor),
+            inset 0px 0px 0px 2px var(--shadeColor);
+    }
+    
+    .buttonCalck > div {
+        box-shadow: 
+            3px 3px 0px var(--shadowColor),
+            inset 0px 0px 0px 1px var(--shadeColor);
+    }
+}
+
+@media (max-width: 480px) {
+    .calck {
+        box-shadow: 
+            6px 6px 0px var(--shadowColor),
+            0px 0px 0px 2px var(--shadeColor);
+    }
+    
+    .result {
+        box-shadow: 
+            3px 3px 0px var(--shadowColor),
+            inset 0px 0px 0px 1px var(--shadeColor);
+    }
+    
+    .buttonCalck > div {
+        box-shadow: 
+            2px 2px 0px var(--shadowColor),
+            inset 0px 0px 0px 1px var(--shadeColor);
+    }
+}
